@@ -607,7 +607,7 @@ export function ManadaProfileView({ state, onSaveProfile, onGoCuadro, onOpenGuia
                   maxLength={60}
                   value={draftFields.nombre}
                   onChange={(e) => setDraftFields((p) => ({ ...p, nombre: e.target.value }))}
-                  placeholder="Nombre del Lobato o Gacela"
+                  placeholder="Nombre del Lobato"
                   className="min-h-[46px] px-gutter-md rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-body text-body-md focus:outline-none focus:border-light-primary"
                 />
               </label>

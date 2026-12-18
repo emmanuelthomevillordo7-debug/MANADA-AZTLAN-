@@ -46,7 +46,7 @@ export function HomeView({
           <div className="flex flex-col sm:flex-row items-start sm:items-center gap-gutter-lg flex-1">
             <SafeImage
               src={ASSETS.seeoneeHero}
-              alt="Lobatos y Gacelas en la Selva del Seeonee"
+              alt="Lobatos en la Selva del Seeonee"
               fallbackIcon="forest"
               className="w-full sm:w-56 h-40 object-cover rounded-lg border border-light-outline-variant shrink-0"
             />
@@ -62,7 +62,7 @@ export function HomeView({
                 Recorrido del Lobato: Quiz de la Selva
               </h1>
               <p className="font-body text-body-lg text-light-on-surface-variant text-pretty">
-                Aprende jugando con la Manada del Seeonee, para Lobatos y Gacelas. Elige tu etapa y demuestra tu lema: ¡Siempre lo Mejor!
+                Aprende jugando con la Manada del Seeonee, solo para Lobatos. Elige tu etapa y demuestra tu lema: ¡Siempre lo Mejor!
               </p>
             </div>
           </div>
@@ -156,10 +156,11 @@ export function HomeView({
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md items-stretch">
-          {STAGES.map((stage) => {
+          {STAGES.map((stage, idx) => {
             const pct = state.stageProgress[stage.id] || 0;
             const unlocked = Boolean(state.unlockedStages[stage.id]);
             const active = Boolean(state.activeStages[stage.id]);
+            const prevStageName = idx > 0 ? STAGES[idx - 1].name : '';
             return (
               <div
                 key={stage.id}
@@ -172,7 +173,8 @@ export function HomeView({
                 <div className="flex flex-col gap-gutter-sm">
                   <div className="flex items-center justify-between gap-gutter-xs">
                     <span className="text-headline-md" aria-hidden="true">{stage.emoji}</span>
-                    <span className="font-mono text-sm tabular-nums text-light-on-surface-variant">
+                    <span className="font-mono text-sm tabular-nums text-light-on-surface-variant inline-flex items-center gap-1">
+                      {!unlocked && <Icon name="lock" className="text-base" />}
                       {unlocked ? `${pct}%` : 'Bloqueada'}
                     </span>
                   </div>
@@ -183,9 +185,14 @@ export function HomeView({
                   <div className="w-full h-2.5 rounded-full bg-light-surface-container overflow-hidden">
                     <div
                       className={`h-full rounded-full ${pct >= 85 ? 'bg-success' : 'bg-light-primary'}`}
-                      style={{ width: `${Math.min(100, pct)}%` }}
+                      style={{ width: `${unlocked ? Math.min(100, pct) : 0}%` }}
                     />
                   </div>
+                  {!unlocked && prevStageName && (
+                    <p className="font-label text-xs text-light-on-surface-variant">
+                      Supera {prevStageName} con 85% para desbloquear
+                    </p>
+                  )}
                 </div>
 
                 <div className="flex flex-col gap-gutter-xs">
@@ -193,16 +200,19 @@ export function HomeView({
                     type="button"
                     disabled={!unlocked || !active}
                     onClick={() => onStartStageQuiz(stage.id)}
-                    className="min-h-[44px] px-gutter-md rounded-full bg-light-primary text-light-on-primary font-headline text-label-md hover:bg-light-primary-container disabled:opacity-45 disabled:cursor-not-allowed whitespace-nowrap"
+                    className="min-h-[44px] px-gutter-md rounded-full bg-light-primary text-light-on-primary font-headline text-label-md hover:bg-light-primary-container disabled:opacity-45 disabled:cursor-not-allowed inline-flex items-center justify-center gap-1 whitespace-nowrap"
                   >
-                    {!active ? 'Desactivada' : unlocked ? 'Jugar etapa' : 'Llega al 85%'}
+                    {!unlocked && <Icon name="lock" className="text-base" />}
+                    <span>{!active ? 'Desactivada' : unlocked ? 'Jugar etapa' : 'Bloqueada (85%)'}</span>
                   </button>
                   <button
                     type="button"
+                    disabled={!unlocked}
                     onClick={() => onOpenStory(stage.id)}
-                    className="min-h-[40px] px-gutter-md rounded-full bg-light-surface-container text-light-on-surface font-label text-label-md hover:bg-light-surface-container-high whitespace-nowrap"
+                    className="min-h-[40px] px-gutter-md rounded-full bg-light-surface-container text-light-on-surface font-label text-label-md hover:bg-light-surface-container-high disabled:opacity-45 disabled:cursor-not-allowed inline-flex items-center justify-center gap-1 whitespace-nowrap"
                   >
-                    Leer cuento
+                    {!unlocked && <Icon name="lock" className="text-base" />}
+                    <span>{unlocked ? 'Leer cuento' : 'Cuento bloqueado'}</span>
                   </button>
                 </div>
               </div>

@@ -9,6 +9,7 @@ import { SafeImage } from './SafeImage';
 interface StoryViewProps {
   stageId: StageId;
   initialMode?: 'stages' | 'library';
+  unlockedStages?: Record<StageId, boolean>;
   readChapters: string[];
   onToggleReadChapter: (chapterKey: string) => void;
   onSelectStage?: (stageId: StageId) => void;
@@ -23,6 +24,7 @@ function estimateReadingMinutes(paragraphs: string[]): number {
 export function StoryView({
   stageId,
   initialMode = 'stages',
+  unlockedStages = { lobezno: true, lobato: true, estrella1: true, estrella2: true },
   readChapters,
   onToggleReadChapter,
   onSelectStage,
@@ -117,21 +119,31 @@ export function StoryView({
       {/* Selector de etapa o tarjetas de biblioteca */}
       {!isLibrary ? (
         <div className="flex flex-wrap gap-gutter-xs">
-          {STAGES.map((st) => {
+          {STAGES.map((st, idx) => {
             const active = st.id === stageId;
+            const unlocked = Boolean(unlockedStages[st.id]);
+            const prevName = idx > 0 ? STAGES[idx - 1].name : '';
             return (
               <button
                 key={st.id}
                 type="button"
-                onClick={() => onSelectStage?.(st.id)}
-                className={`min-h-[42px] px-gutter-md rounded-full font-label text-label-md border transition-colors whitespace-nowrap ${
-                  active
+                disabled={!unlocked}
+                title={!unlocked && prevName ? `Supera ${prevName} con 85% para desbloquear` : undefined}
+                onClick={() => {
+                  if (unlocked) onSelectStage?.(st.id);
+                }}
+                className={`min-h-[42px] px-gutter-md rounded-full font-label text-label-md border transition-colors inline-flex items-center gap-1 whitespace-nowrap disabled:opacity-45 disabled:cursor-not-allowed ${
+                  active && unlocked
                     ? 'bg-warning-container text-on-warning-container border-sun-gold font-semibold'
                     : 'bg-light-surface-container-lowest text-light-on-surface border-light-outline-variant hover:bg-light-surface-container'
                 }`}
               >
-                <span className="mr-1" aria-hidden="true">{st.emoji}</span>
-                {st.name}
+                {!unlocked ? (
+                  <Icon name="lock" className="text-base" />
+                ) : (
+                  <span aria-hidden="true">{st.emoji}</span>
+                )}
+                <span>{st.name}</span>
               </button>
             );
           })}
@@ -169,6 +181,38 @@ export function StoryView({
       )}
 
       {/* Lector principal */}
+      {!isLibrary && !unlockedStages[stageId] ? (
+        <div className="rounded-xl bg-light-surface-container-lowest/95 border-2 border-light-outline-variant p-gutter-xl shadow-sm flex flex-col items-center text-center gap-gutter-md">
+          <Icon name="lock" className="text-display-lg text-light-on-surface-variant" />
+          <h2 className="font-headline text-headline-md text-light-on-surface">
+            Cuento bloqueado
+          </h2>
+          <p className="font-body text-body-md text-light-on-surface-variant max-w-lg">
+            Para leer el cuento de{' '}
+            <strong>{STAGES.find((s) => s.id === stageId)?.name || 'esta etapa'}</strong>, primero
+            alcanza al menos <strong>85%</strong> en la etapa anterior.
+          </p>
+          <div className="flex flex-wrap justify-center gap-gutter-sm">
+            <button
+              type="button"
+              onClick={() => {
+                const lastUnlocked = [...STAGES].reverse().find((s) => unlockedStages[s.id]);
+                onSelectStage?.(lastUnlocked?.id || 'lobezno');
+              }}
+              className="min-h-[48px] px-gutter-lg rounded-full bg-light-primary text-light-on-primary font-headline text-label-md"
+            >
+              Ir a mi etapa actual
+            </button>
+            <button
+              type="button"
+              onClick={() => setMode('library')}
+              className="min-h-[48px] px-gutter-lg rounded-full bg-light-secondary text-light-on-secondary font-headline text-label-md"
+            >
+              Abrir Biblioteca de Kipling y BP
+            </button>
+          </div>
+        </div>
+      ) : (
       <div className="rounded-xl bg-light-surface-container-lowest/95 border border-light-outline-variant overflow-hidden shadow-sm flex flex-col">
         <SafeImage
           src={ASSETS.seeoneeHero}
@@ -345,6 +389,7 @@ export function StoryView({
           </div>
         </div>
       </div>
+      )}
     </section>
   );
 }

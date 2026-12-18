@@ -267,7 +267,7 @@ export function buildProgressTextReport(state: AppState, snap: RealProgressSnaps
   const seisena = state.lobatoFields.seisena?.trim() || 'Sin asignar';
   const lines: string[] = [
     'RECORRIDO DEL LOBATO · RESUMEN DE AVANCE REAL',
-    `Lobato/Gacela: ${displayName}`,
+    `Lobato: ${displayName}`,
     `Grupo: ${groupName} · Seisena: ${seisena}`,
     `Avance general: ${snap.overallPct}%`,
     `Puntos positivos acumulados: ${snap.extras.totalPoints} pts`,

@@ -16,7 +16,7 @@ export default defineConfig(() => {
         manifest: {
           name: 'Recorrido del Lobato: Quiz de la Selva',
           short_name: 'Quiz Lobato',
-          description: 'Aplicación oficial del Recorrido del Lobato. Cuentos interactivos, quiz de la selva y retos scout 100% offline para lobatos y gacelas.',
+          description: 'Aplicación oficial del Recorrido del Lobato. Cuentos interactivos, quiz de la selva y retos scout 100% offline para lobatos.',
           start_url: '/',
           scope: '/',
           display: 'standalone',

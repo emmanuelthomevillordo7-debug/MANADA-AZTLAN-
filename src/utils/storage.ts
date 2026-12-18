@@ -1,6 +1,6 @@
 import { CUADRO_DESCRIPTIONS } from '../data/scoutContent';
 import { DEFAULT_LOBATO_FIELDS, DEFAULT_STATE, INITIAL_CUADRO_ITEMS } from '../data/scoutData';
-import type { AppState, CuadroGroupId, CuadroItem } from '../types/scout';
+import type { AppState, CuadroGroupId, CuadroItem, StageId } from '../types/scout';
 
 const QUIZ_KEY = 'lobato_quiz_state_v1';
 const CUADRO_KEY = 'cuadro_adelanto_ansi_v1';
@@ -80,6 +80,16 @@ export const CUADRO_GROUP_LABELS: Record<CuadroGroupId, { tab: 'estrella1' | 'lo
   terminal: { tab: 'terminal', label: 'Insignia Terminal: Lobo Rampante' },
 };
 
+export function computeSequentialUnlocks(
+  stageProgress: Record<StageId, number>,
+): Record<StageId, boolean> {
+  const lobezno = true;
+  const lobato = (stageProgress.lobezno || 0) >= 85;
+  const estrella1 = lobato && (stageProgress.lobato || 0) >= 85;
+  const estrella2 = estrella1 && (stageProgress.estrella1 || 0) >= 85;
+  return { lobezno, lobato, estrella1, estrella2 };
+}
+
 export function loadAppState(): AppState {
   const fresh: AppState = JSON.parse(JSON.stringify(DEFAULT_STATE));
   try {
@@ -131,6 +141,8 @@ export function loadAppState(): AppState {
       ? { ...item, description: meta.description, presa: meta.presa }
       : item;
   });
+
+  fresh.unlockedStages = computeSequentialUnlocks(fresh.stageProgress);
 
   return fresh;
 }

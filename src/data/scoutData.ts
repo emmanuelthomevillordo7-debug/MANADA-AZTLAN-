@@ -128,7 +128,7 @@ export const STORIES: Record<StageId, StageStory> = {
       },
       {
         "word": "Manada",
-        "def": "La gran familia de Lobatos y Gacelas que juega, aprende y crece unida."
+        "def": "La gran familia de Lobatos que juega, aprende y crece unida."
       },
       {
         "word": "Siempre lo Mejor",
@@ -193,7 +193,7 @@ export const STORIES: Record<StageId, StageStory> = {
     "keywords": [
       {
         "word": "Seisenero",
-        "def": "El Lobato o Gacela que anima, organiza y cuida con el ejemplo a su equipo de seis."
+        "def": "El Lobato que anima, organiza y cuida con el ejemplo a su equipo de seis."
       },
       {
         "word": "Bandar-log",
@@ -289,7 +289,7 @@ export const GLOSSARY_ITEMS: GlossaryItem[] = [
     "emoji": "👥",
     "name": "Seisena",
     "tag": "Equipo",
-    "desc": "Pequeño equipo de seis Lobatos o Gacelas identificados por un color y guiados por un Seisenero."
+    "desc": "Pequeño equipo de seis Lobatos identificados por un color y guiados por un Seisenero."
   }
 ];
 
@@ -991,7 +991,7 @@ export const BIO_QUESTIONS: Record<BioId, QuizQuestion[]> = {
       ],
       "answer": 0,
       "hint": "Es la etapa antes de pasar a la Tropa Scout.",
-      "explanation": "La Manada acompaña a Lobatos y Gacelas entre los 7 y 11 años."
+      "explanation": "La Manada acompaña a los Lobatos entre los 7 y 11 años."
     },
     {
       "id": "hs12",
@@ -1930,7 +1930,7 @@ export const DEFAULT_STATE: AppState = {
   voiceEnabled: false,
   timerEnabled: false,
   activeStages: { lobezno: true, lobato: true, estrella1: true, estrella2: true },
-  questionsPerRound: 10,
+  questionsPerRound: 15,
   totalPoints: 0,
   stageProgress: {"lobezno":0,"lobato":0,"estrella1":0,"estrella2":0},
   specialsProgress: {"baden-powell":0,"hermano-francisco":0,"historia-scout":0},

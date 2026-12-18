@@ -24,6 +24,9 @@ export function SummaryView({
   const total = session.questions.length || 1;
   const pct = Math.round((session.correctCount / total) * 100);
   const passed = pct >= 85;
+  const stageSet = new Set(session.questions.map((q) => q.stage));
+  const isSingleStage = !session.specialId && stageSet.size === 1;
+  const onlyStage = isSingleStage ? session.questions[0]?.stage : null;
   const deed = GOOD_DEEDS[session.correctCount % GOOD_DEEDS.length];
 
   const handleSave = () => {
@@ -55,11 +58,21 @@ export function SummaryView({
           }`}
         >
           <span className="font-headline text-title-lg">
-            {passed ? '¡Alcanzaste el 85% para avanzar!' : 'Meta: 85% para desbloquear la siguiente etapa'}
+            {passed
+              ? isSingleStage
+                ? onlyStage === 'estrella2'
+                  ? '¡Completaste la Segunda Estrella con 85% o más!'
+                  : '¡Alcanzaste el 85% para avanzar!'
+                : '¡Excelente ronda con 85% o más!'
+              : isSingleStage
+                ? 'Meta: 85% para desbloquear la siguiente etapa'
+                : 'Meta: 85% en cada etapa individual para avanzar'}
           </span>
           <span className="font-body text-body-md">
             {passed
-              ? 'Tu progreso ya quedó guardado en tu Álbum de la Selva.'
+              ? isSingleStage
+                ? 'Tu progreso quedó guardado en tu Álbum de la Selva.'
+                : 'Para desbloquear la siguiente etapa, supera el 85% jugando la etapa directamente desde el Mapa.'
               : 'Repasa las preguntas que te costaron un poco y vuelve a intentarlo cuando quieras.'}
           </span>
         </div>

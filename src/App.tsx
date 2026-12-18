@@ -15,7 +15,7 @@ import { SeisenasSetupView } from './components/SeisenasSetupView';
 import { StoryView } from './components/StoryView';
 import { SummaryView } from './components/SummaryView';
 import { EXTRA_PDF_QUESTIONS } from './data/scoutContent';
-import { BIO_QUESTIONS, DEFAULT_STATE, QUESTIONS, SEISENA_PRESETS, STAGES, VALUES_BADGES } from './data/scoutData';
+import { BIO_QUESTIONS, DEFAULT_STATE, QUESTIONS, SEISENA_PRESETS, VALUES_BADGES } from './data/scoutData';
 import type {
   AppState,
   AppView,
@@ -27,7 +27,13 @@ import type {
   StageId,
 } from './types/scout';
 import { speakText, stopSpeech } from './utils/speech';
-import { formatTodayDDMMYYYY, loadAppState, saveAppState, shuffleArray } from './utils/storage';
+import {
+  computeSequentialUnlocks,
+  formatTodayDDMMYYYY,
+  loadAppState,
+  saveAppState,
+  shuffleArray,
+} from './utils/storage';
 
 const EMPTY_SESSION: QuizSession = {
   mode: 'individual',
@@ -139,17 +145,31 @@ export default function App() {
     (count: number, stageFilter?: StageId): QuizQuestion[] => {
       let pool = allQuestions.filter((q) => {
         if (stageFilter) return q.stage === stageFilter;
-        return Boolean(state.activeStages[q.stage]);
+        return Boolean(state.unlockedStages[q.stage] && state.activeStages[q.stage]);
       });
-      if (pool.length === 0) pool = allQuestions;
+      if (pool.length === 0) {
+        pool = allQuestions.filter((q) =>
+          stageFilter ? q.stage === stageFilter : Boolean(state.unlockedStages[q.stage]),
+        );
+      }
+      if (pool.length === 0) {
+        pool = allQuestions.filter((q) => q.stage === 'lobezno');
+      }
       return shuffleArray(pool).slice(0, Math.min(count, pool.length));
     },
-    [allQuestions, state.activeStages],
+    [allQuestions, state.activeStages, state.unlockedStages],
   );
 
   const launchQuiz = useCallback(
     (mode: QuizMode, questions: QuizQuestion[], specialId: BioId | null = null) => {
-      const safeQuestions = questions.length > 0 ? questions : shuffleArray(allQuestions).slice(0, 10);
+      const unlockedFallback = allQuestions.filter((q) => state.unlockedStages[q.stage]);
+      const safeQuestions =
+        questions.length > 0
+          ? questions
+          : shuffleArray(unlockedFallback.length > 0 ? unlockedFallback : allQuestions).slice(
+              0,
+              state.questionsPerRound,
+            );
       const firstQ = safeQuestions[0];
       const seisenas =
         mode === 'seisenas'
@@ -175,7 +195,7 @@ export default function App() {
         speakText(firstQ.text, true);
       }
     },
-    [allQuestions, navigate, state.seisenaCount, state.voiceEnabled],
+    [allQuestions, navigate, state.questionsPerRound, state.seisenaCount, state.unlockedStages, state.voiceEnabled],
   );
 
   // Atajos de la PWA desde pantalla de inicio (/?play=true y /?album=true)
@@ -345,7 +365,6 @@ export default function App() {
     setState((prev) => {
       const nextStageProgress = { ...prev.stageProgress };
       const nextSpecialsProgress = { ...prev.specialsProgress };
-      const nextUnlocked = { ...prev.unlockedStages };
       const nextValues = new Set(prev.unlockedValues);
 
       if (session.specialId) {
@@ -355,16 +374,15 @@ export default function App() {
         );
       } else {
         const stageIds = new Set(session.questions.map((q) => q.stage));
-        stageIds.forEach((stId) => {
-          nextStageProgress[stId] = Math.max(nextStageProgress[stId] || 0, pct);
-          if (pct >= 85) {
-            const idx = STAGES.findIndex((s) => s.id === stId);
-            if (idx >= 0 && idx + 1 < STAGES.length) {
-              nextUnlocked[STAGES[idx + 1].id] = true;
-            }
+        if (session.questions.length > 0 && stageIds.size === 1) {
+          const onlyStage = session.questions[0].stage;
+          if (prev.unlockedStages[onlyStage]) {
+            nextStageProgress[onlyStage] = Math.max(nextStageProgress[onlyStage] || 0, pct);
           }
-        });
+        }
       }
+
+      const sequentialUnlocked = computeSequentialUnlocks(nextStageProgress);
 
       if (pct >= 60 && nextValues.size < VALUES_BADGES.length) {
         const nextBadge = VALUES_BADGES.find((b) => !nextValues.has(b.id));
@@ -375,7 +393,7 @@ export default function App() {
         ...prev,
         stageProgress: nextStageProgress,
         specialsProgress: nextSpecialsProgress,
-        unlockedStages: nextUnlocked,
+        unlockedStages: sequentialUnlocked,
         unlockedValues: Array.from(nextValues),
       };
     });
@@ -557,8 +575,18 @@ export default function App() {
   };
 
   const handleRetoAkelaStart = (opts: { stage: string; topic: string; format: string; count: number }) => {
+    const requestedStage =
+      opts.stage !== 'all' && state.unlockedStages[opts.stage as StageId]
+        ? (opts.stage as StageId)
+        : null;
+
     let pool = allQuestions.filter((q) => {
-      if (opts.stage !== 'all' && q.stage !== opts.stage) return false;
+      if (!state.unlockedStages[q.stage]) return false;
+      if (requestedStage) {
+        if (q.stage !== requestedStage) return false;
+      } else if (!state.activeStages[q.stage]) {
+        return false;
+      }
       if (opts.topic !== 'all' && q.topic !== opts.topic) return false;
       if (opts.format !== 'all') {
         if (opts.format === 'multiple') {
@@ -569,7 +597,14 @@ export default function App() {
       }
       return true;
     });
-    if (pool.length === 0) pool = allQuestions;
+    if (pool.length === 0) {
+      pool = allQuestions.filter((q) =>
+        requestedStage ? q.stage === requestedStage : Boolean(state.unlockedStages[q.stage]),
+      );
+    }
+    if (pool.length === 0) {
+      pool = allQuestions.filter((q) => q.stage === 'lobezno');
+    }
     launchQuiz('individual', shuffleArray(pool).slice(0, Math.min(opts.count, pool.length)));
   };
 
@@ -660,8 +695,12 @@ export default function App() {
               onStartIndividual={() => launchQuiz('individual', buildPool(state.questionsPerRound))}
               onStartProjector={() => launchQuiz('projector', buildPool(state.questionsPerRound))}
               onNavigate={navigate}
-              onStartStageQuiz={(stageId) => launchQuiz('individual', buildPool(state.questionsPerRound, stageId))}
+              onStartStageQuiz={(stageId) => {
+                if (!state.unlockedStages[stageId] || !state.activeStages[stageId]) return;
+                launchQuiz('individual', buildPool(state.questionsPerRound, stageId));
+              }}
               onOpenStory={(stageId) => {
+                if (!state.unlockedStages[stageId]) return;
                 setStoryStage(stageId);
                 setStoryInitialMode('stages');
                 navigate('story');
@@ -756,7 +795,9 @@ export default function App() {
               state={state}
               allQuestions={allQuestions}
               onPracticeMissed={() => {
-                const missed = allQuestions.filter((q) => state.missedIds.includes(q.id));
+                const missed = allQuestions.filter(
+                  (q) => state.missedIds.includes(q.id) && state.unlockedStages[q.stage],
+                );
                 if (missed.length > 0) launchQuiz('individual', shuffleArray(missed));
               }}
               onOpenGuiaModal={() => setGuiaModalOpen(true)}
@@ -769,10 +810,16 @@ export default function App() {
             <StoryView
               stageId={storyStage}
               initialMode={storyInitialMode}
+              unlockedStages={state.unlockedStages}
               readChapters={state.readChapters}
               onToggleReadChapter={handleToggleReadChapter}
-              onSelectStage={(stId) => setStoryStage(stId)}
-              onStartQuiz={(stId) => launchQuiz('individual', buildPool(state.questionsPerRound, stId))}
+              onSelectStage={(stId) => {
+                if (state.unlockedStages[stId]) setStoryStage(stId);
+              }}
+              onStartQuiz={(stId) => {
+                if (!state.unlockedStages[stId] || !state.activeStages[stId]) return;
+                launchQuiz('individual', buildPool(state.questionsPerRound, stId));
+              }}
             />
           )}
 
@@ -887,6 +934,7 @@ export default function App() {
 
       <RetoAkelaModal
         open={retoAkelaOpen}
+        unlockedStages={state.unlockedStages}
         onClose={() => setRetoAkelaOpen(false)}
         onStart={handleRetoAkelaStart}
       />

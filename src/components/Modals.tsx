@@ -182,21 +182,25 @@ export function AkelaModal({ open, onClose }: AkelaModalProps) {
 
 interface RetoAkelaModalProps {
   open: boolean;
+  unlockedStages: Record<StageId, boolean>;
   onClose: () => void;
   onStart: (opts: { stage: string; topic: string; format: string; count: number }) => void;
 }
 
-export function RetoAkelaModal({ open, onClose, onStart }: RetoAkelaModalProps) {
+export function RetoAkelaModal({ open, unlockedStages, onClose, onStart }: RetoAkelaModalProps) {
   const [stage, setStage] = useState('all');
   const [topic, setTopic] = useState('all');
   const [format, setFormat] = useState('all');
-  const [count, setCount] = useState(10);
+  const [count, setCount] = useState(15);
+
+  const effectiveStage =
+    stage !== 'all' && !unlockedStages[stage as StageId] ? 'all' : stage;
 
   return (
     <ModalShell open={open} onClose={onClose} maxWidth="max-w-xl">
       <ModalHeader
         title="Reto de Akela"
-        subtitle="Elige etapa, tema, formato y cantidad para tu ronda."
+        subtitle="Elige etapa desbloqueada, tema, formato y cantidad para tu ronda."
         onClose={onClose}
         closeLabel="Cerrar Reto de Akela"
       />
@@ -207,15 +211,19 @@ export function RetoAkelaModal({ open, onClose, onStart }: RetoAkelaModalProps) 
           </label>
           <select
             id="reto-stage"
-            value={stage}
+            value={effectiveStage}
             onChange={(e) => setStage(e.target.value)}
             className="min-h-[48px] rounded-md border border-light-outline-variant bg-light-surface-container-low px-gutter-md font-body text-body-md"
           >
-            <option value="all">Todas las etapas</option>
-            <option value="lobezno">Lobezno</option>
-            <option value="lobato">Lobato</option>
-            <option value="estrella1">Primera Estrella</option>
-            <option value="estrella2">Segunda Estrella</option>
+            <option value="all">Todas las etapas desbloqueadas</option>
+            {STAGES.map((st) => {
+              const unlocked = Boolean(unlockedStages[st.id]);
+              return (
+                <option key={st.id} value={st.id} disabled={!unlocked}>
+                  {st.name} {!unlocked ? '(Bloqueada · 85%)' : ''}
+                </option>
+              );
+            })}
           </select>
         </div>
         <div className="flex flex-col gap-gutter-xs">
@@ -286,7 +294,7 @@ export function RetoAkelaModal({ open, onClose, onStart }: RetoAkelaModalProps) 
         <button
           type="button"
           onClick={() => {
-            onStart({ stage, topic, format, count });
+            onStart({ stage: effectiveStage, topic, format, count });
             onClose();
           }}
           className="min-h-[48px] px-gutter-xl rounded-full bg-light-primary text-light-on-primary font-headline text-label-lg shadow-sm"
@@ -458,8 +466,8 @@ export function LeaderModal({
                   className="min-h-[48px] rounded-md border border-light-outline-variant bg-light-surface-container-low font-body text-body-md px-gutter-md"
                 >
                   <option value={5}>5 preguntas (rápida)</option>
-                  <option value={10}>10 preguntas (estándar)</option>
-                  <option value={15}>15 preguntas (completa)</option>
+                  <option value={10}>10 preguntas (corta)</option>
+                  <option value={15}>15 preguntas (predeterminada)</option>
                   <option value={25}>25 preguntas (maratón)</option>
                 </select>
               </div>
