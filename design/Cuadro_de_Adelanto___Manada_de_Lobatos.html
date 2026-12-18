@@ -1,0 +1,648 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cuadro de Adelanto — Manada de Lobatos (PUKEENA · ANSI)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="40ba19a3519b74c3===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'sun-gold': '#F59E0B',
+        'jungle-leaf': '#2D6A4F',
+        'sky-breeze': '#0284C7',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'light-primary': '#FBBF24',
+        'light-on-primary': '#2A1700',
+        'light-primary-container': '#FEF3C7',
+        'light-on-primary-container': '#472A00',
+        'light-secondary': '#0E5138',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#2C694E',
+        'light-on-secondary-container': '#BEFFDC',
+        'light-tertiary': '#004B74',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#006499',
+        'light-on-tertiary-container': '#BBDDFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FDF9F1',
+        'light-on-background': '#1C1C17',
+        'light-surface': '#FDF9F1',
+        'light-surface-dim': '#DDDAD2',
+        'light-surface-bright': '#FDF9F1',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F7F3EB',
+        'light-surface-container': '#F1EDE6',
+        'light-surface-container-high': '#ECE8E0',
+        'light-surface-container-highest': '#E6E2DA',
+        'light-on-surface': '#1C1C17',
+        'light-surface-variant': '#DBE5DD',
+        'light-on-surface-variant': '#404943',
+        'light-outline': '#707973',
+        'light-outline-variant': '#BFC9C1',
+        'light-inverse-surface': '#31302B',
+        'light-inverse-on-surface': '#F4F0E8',
+        'light-inverse-primary': '#855300',
+        'dark-primary': '#FBBF24',
+        'dark-on-primary': '#2A1700',
+        'dark-primary-container': '#653E00',
+        'dark-on-primary-container': '#FFEEDE',
+        'dark-secondary': '#95D4B3',
+        'dark-on-secondary': '#003824',
+        'dark-secondary-container': '#2C694E',
+        'dark-on-secondary-container': '#BEFFDC',
+        'dark-tertiary': '#93CCFF',
+        'dark-on-tertiary': '#003351',
+        'dark-tertiary-container': '#006499',
+        'dark-on-tertiary-container': '#BBDDFF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#14130F',
+        'dark-on-background': '#E6E2DA',
+        'dark-surface': '#14130F',
+        'dark-surface-dim': '#14130F',
+        'dark-surface-bright': '#3A3934',
+        'dark-surface-container-lowest': '#0F0E0A',
+        'dark-surface-container-low': '#1C1C17',
+        'dark-surface-container': '#20201B',
+        'dark-surface-container-high': '#2B2A25',
+        'dark-surface-container-highest': '#363530',
+        'dark-on-surface': '#E6E2DA',
+        'dark-surface-variant': '#404943',
+        'dark-on-surface-variant': '#BFC9C1',
+        'dark-outline': '#8A938C',
+        'dark-outline-variant': '#404943',
+        'dark-inverse-surface': '#E6E2DA',
+        'dark-inverse-on-surface': '#31302B',
+        'dark-inverse-primary': '#855300',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Poppins"', 'sans-serif'],
+        'headline': ['"Poppins"', 'sans-serif'],
+        'title': ['"Poppins"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['20px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-md': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'mono-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '240ms',
+        'celebration-pulse': '320ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'celebration-pulse': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'celebration-pulse': 'cubic-bezier(0.34, 1.56, 0.64, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    @media print {
+      body { background: #FFFFFF !important; color: #000000 !important; }
+      .no-print { display: none !important; }
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-light-surface text-light-on-surface font-body antialiased">
+
+  <div class="min-h-screen flex flex-col max-w-7xl mx-auto px-gutter-md md:px-gutter-lg py-gutter-lg gap-gutter-lg">
+
+    <!-- Encabezado Oficial ANSI / PUKEENA -->
+    <header class="rounded-xl bg-light-surface-container-lowest border-2 border-light-primary p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+      <div class="flex flex-wrap items-center justify-between gap-gutter-sm pb-gutter-sm border-b border-light-outline-variant">
+        <span data-design-text-token="label-md" class="px-gutter-md py-gutter-xs rounded-full bg-warning-container text-on-warning-container font-headline text-label-md">
+          ¡SIEMPRE LO MEJOR!
+        </span>
+        <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant text-center">
+          Asociación Nacional de Scout Independientes A.C. · Región Américas · Sub Comisión de Manada de Lobatos
+        </span>
+        <span data-design-text-token="label-md" class="px-gutter-md py-gutter-xs rounded-full bg-success-container text-on-success-container font-headline text-label-md">
+          TÚ Y YO SOMOS DE LA MISMA SANGRE
+        </span>
+      </div>
+
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrDPe90D2VV14_HOzGvEywQk_aiBamNMSXkTM3KayPdyLxU8Vt_qc4n3nxQYLDLvQyRTec1r5B5oLQ88LgcnLjGyQvDxCJgzs5hVGH-_ySQ2V1u1YJNEX8li82WwMsdc9FYp49iPZOwpWW3MOL1XWfcOhQM9gNtqE0xe0eRnmp_aYYUPE9F0lPGbQT1uAiP7eU5_t__cYOYRbfZFhEIhhx22Y6PnHEDJx3LpC393-SKe384ogQOhQz6MxDQ" alt="Emblema Manada de Lobatos PUKEENA" class="w-16 h-16 rounded-full object-cover border-2 border-sun-gold shrink-0" data-stitch-original-src="db61d0b769bb55ec===../../images/badge_wolf_emblem.jpg">
+          <div class="flex flex-col gap-gutter-xs">
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-primary-container">
+              Cuadro de Adelanto · Manada de Lobatos
+            </h1>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+              PUKEENA · Toca una prueba para marcarla o toca la fecha para editarla.
+            </p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-gutter-sm">
+          <span id="cuadro-total-badge" data-design-text-token="mono-md" class="px-gutter-md py-gutter-xs rounded-full bg-light-surface-container text-light-on-primary-container border border-light-outline-variant font-mono text-mono-md tabular-nums">
+            0 / 56 pruebas
+          </span>
+          <button type="button" onclick="window.print()" class="no-print min-h-[48px] px-gutter-lg rounded-full bg-light-primary text-light-on-primary font-headline text-label-lg inline-flex items-center gap-gutter-xs shadow-sm hover:bg-light-primary-container active:scale-95 transition-transform duration-state-change">
+            <span class="material-symbols-outlined" aria-hidden="true">print</span>
+            <span data-design-text-token="label-lg">Imprimir cuadro</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Datos del Lobato (7 columnas en desktop para dar holgura a Nombre y Grupo) -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-7 gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant">
+        <div class="flex flex-col gap-gutter-xs lg:col-span-2">
+          <label for="f-nombre" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Cuadro de Adelanto de:</label>
+          <input id="f-nombre" type="text" value="Mateo Hernández" oninput="saveField(&#39;nombre&#39;, this.value)" class="min-h-[48px] px-gutter-sm rounded-md bg-light-surface-container-low border border-light-outline-variant font-body text-body-md text-light-on-surface">
+        </div>
+        <div class="flex flex-col gap-gutter-xs lg:col-span-2">
+          <label for="f-grupo" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Grupo:</label>
+          <input id="f-grupo" type="text" value="Aztlán 20 · Seisena Plateada" oninput="saveField(&#39;grupo&#39;, this.value)" class="min-h-[48px] px-gutter-sm rounded-md bg-light-surface-container-low border border-light-outline-variant font-body text-body-md text-light-on-surface">
+        </div>
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="f-ingreso" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Ingreso</label>
+          <input id="f-ingreso" type="text" value="12/03/2025" oninput="saveField(&#39;ingreso&#39;, this.value)" class="min-h-[48px] px-gutter-sm rounded-md bg-light-surface-container-low border border-light-outline-variant font-mono text-label-md text-light-on-surface tabular-nums">
+        </div>
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="f-nacimiento" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Nacimiento</label>
+          <input id="f-nacimiento" type="text" value="04/08/2016" oninput="saveField(&#39;nacimiento&#39;, this.value)" class="min-h-[48px] px-gutter-sm rounded-md bg-light-surface-container-low border border-light-outline-variant font-mono text-label-md text-light-on-surface tabular-nums">
+        </div>
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="f-telefono" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Teléfono</label>
+          <input id="f-telefono" type="text" value="55 4182 9634" oninput="saveField(&#39;telefono&#39;, this.value)" class="min-h-[48px] px-gutter-sm rounded-md bg-light-surface-container-low border border-light-outline-variant font-mono text-label-md text-light-on-surface tabular-nums">
+        </div>
+      </div>
+
+      <!-- Barra de Filtros -->
+      <div class="no-print flex flex-wrap items-center justify-between gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant">
+        <div class="flex flex-wrap items-center gap-gutter-xs" id="filter-buttons">
+          <button type="button" onclick="setFilter(&#39;all&#39;)" id="flt-all" class="min-h-[40px] px-gutter-md rounded-full font-label text-label-md border">Todas</button>
+          <button type="button" onclick="setFilter(&#39;pending&#39;)" id="flt-pending" class="min-h-[40px] px-gutter-md rounded-full font-label text-label-md border">Pendientes</button>
+          <button type="button" onclick="setFilter(&#39;done&#39;)" id="flt-done" class="min-h-[40px] px-gutter-md rounded-full font-label text-label-md border">Entregadas</button>
+        </div>
+        <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">
+          Sincronizado con el Recorrido del Lobato
+        </span>
+      </div>
+    </header>
+
+    <!-- Tablero Equilibrado -->
+    <main class="flex flex-col gap-gutter-md">
+
+      <!-- BLOQUE SUPERIOR: Recorrido para ser Lobato (3 columnas internas, colapsable) -->
+      <section class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md shadow-sm flex flex-col gap-gutter-md">
+        <div class="rounded-lg bg-light-primary text-light-on-primary p-gutter-md flex flex-wrap items-center justify-between gap-gutter-sm">
+          <div class="flex flex-col">
+            <h2 data-design-text-token="title-lg" class="font-headline text-title-lg">Recorrido para ser Lobato</h2>
+            <span data-design-text-token="label-md" class="font-label text-label-md">Ingreso y Promesa · 23 pruebas</span>
+          </div>
+          <div class="flex items-center gap-gutter-sm">
+            <span id="count-lobato" data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums">0/23</span>
+            <button type="button" onclick="toggleCollapse(&#39;lobato&#39;)" id="btn-collapse-lobato" class="no-print min-h-[40px] px-gutter-md rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-md inline-flex items-center gap-gutter-xs">
+              <span class="material-symbols-outlined" aria-hidden="true">expand_less</span>
+              <span data-design-text-token="label-md">Ocultar</span>
+            </button>
+          </div>
+        </div>
+        <div id="list-lobato" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-gutter-xs"></div>
+      </section>
+
+      <!-- FILA DE 3 COLUMNAS EQUILIBRADAS -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-gutter-md items-start">
+
+        <!-- COLUMNA 1: Recorrido de la Selva (Primera Estrella) -->
+        <section class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md shadow-sm flex flex-col gap-gutter-md">
+          <div class="rounded-lg bg-light-secondary text-light-on-secondary p-gutter-md flex items-center justify-between gap-gutter-sm">
+            <div class="flex flex-col">
+              <h2 data-design-text-token="title-lg" class="font-headline text-title-lg">Recorrido de la Selva</h2>
+              <span data-design-text-token="label-md" class="font-label text-label-md">Primera Estrella</span>
+            </div>
+            <span id="count-selva" data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums">0/13</span>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <h3 data-design-text-token="label-lg" class="font-headline text-label-lg text-light-on-primary-container px-gutter-xs">Seeonee</h3>
+            <div id="list-seeonee" class="flex flex-col gap-gutter-xs"></div>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs pt-gutter-sm border-t border-light-outline-variant">
+            <h3 data-design-text-token="label-lg" class="font-headline text-label-lg text-light-secondary px-gutter-xs">Flor Roja</h3>
+            <div id="list-flor-roja" class="flex flex-col gap-gutter-xs"></div>
+          </div>
+        </section>
+
+        <!-- COLUMNA 2: Recorrido del Lobo (Segunda Estrella) -->
+        <section class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md shadow-sm flex flex-col gap-gutter-md">
+          <div class="rounded-lg bg-light-tertiary text-light-on-tertiary p-gutter-md flex items-center justify-between gap-gutter-sm">
+            <div class="flex flex-col">
+              <h2 data-design-text-token="title-lg" class="font-headline text-title-lg">Recorrido del Lobo</h2>
+              <span data-design-text-token="label-md" class="font-label text-label-md">Segunda Estrella</span>
+            </div>
+            <span id="count-lobo" data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums">0/11</span>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <h3 data-design-text-token="label-lg" class="font-headline text-label-lg text-light-tertiary px-gutter-xs">Lobo Explorador</h3>
+            <div id="list-explorador" class="flex flex-col gap-gutter-xs"></div>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs pt-gutter-sm border-t border-light-outline-variant">
+            <h3 data-design-text-token="label-lg" class="font-headline text-label-lg text-light-tertiary px-gutter-xs">Lobo Cazador</h3>
+            <div id="list-cazador" class="flex flex-col gap-gutter-xs"></div>
+          </div>
+        </section>
+
+        <!-- COLUMNA 3: Recorrido de Mowgli + Insignia Terminal -->
+        <div class="flex flex-col gap-gutter-md">
+          <section class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md shadow-sm flex flex-col gap-gutter-md">
+            <div class="rounded-lg bg-light-primary text-light-on-primary p-gutter-md flex items-center justify-between gap-gutter-sm">
+              <div class="flex flex-col">
+                <h2 data-design-text-token="title-lg" class="font-headline text-title-lg">Recorrido de Mowgli</h2>
+                <span data-design-text-token="label-md" class="font-label text-label-md">Especialidades</span>
+              </div>
+              <span id="count-mowgli" data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums">0/7</span>
+            </div>
+            <div id="list-mowgli" class="flex flex-col gap-gutter-xs"></div>
+          </section>
+
+          <!-- Insignia Terminal: Lobo Rampante -->
+          <section class="rounded-xl bg-light-surface-container-lowest border-2 border-sun-gold p-gutter-md shadow-sm flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <div class="flex flex-col">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-secondary">Insignia Terminal</span>
+                <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface">Lobo Rampante</h2>
+              </div>
+              <span class="w-12 h-12 rounded-full bg-warning-container text-on-warning-container inline-flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 1;">workspace_premium</span>
+              </span>
+            </div>
+
+            <div id="list-terminal" class="flex flex-col gap-gutter-xs"></div>
+
+            <div class="pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between gap-gutter-sm">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Pase a Tropa:</span>
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">12/03/2027</span>
+            </div>
+          </section>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- Modal para editar fecha de entrega -->
+  <dialog id="modal-date" class="w-full max-w-sm rounded-xl bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant p-gutter-lg shadow-lg">
+    <div class="flex flex-col gap-gutter-md">
+      <div class="flex items-start justify-between gap-gutter-sm">
+        <div class="flex flex-col gap-gutter-xs">
+          <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-primary-container">Fecha de entrega</h3>
+          <p id="modal-date-title" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant"></p>
+        </div>
+        <button type="button" onclick="closeDateModal()" aria-label="Cerrar" class="min-w-[40px] min-h-[40px] inline-flex items-center justify-center rounded-full bg-light-surface-container text-light-on-surface">
+          <span class="material-symbols-outlined" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <input id="modal-date-input" type="date" class="min-h-[48px] px-gutter-md rounded-md bg-light-surface-container-low border border-light-outline-variant font-mono text-mono-md text-light-on-surface">
+      <div class="flex items-center justify-end gap-gutter-sm pt-gutter-xs">
+        <button type="button" onclick="closeDateModal()" class="min-h-[48px] px-gutter-lg rounded-full bg-light-surface-container text-light-on-surface font-headline text-label-lg">
+          <span data-design-text-token="label-lg">Cancelar</span>
+        </button>
+        <button type="button" onclick="confirmDateModal()" class="min-h-[48px] px-gutter-lg rounded-full bg-light-primary text-light-on-primary font-headline text-label-lg">
+          <span data-design-text-token="label-lg">Guardar</span>
+        </button>
+      </div>
+    </div>
+  </dialog>
+
+  <script>
+    const INITIAL_ITEMS = [
+      // Recorrido para ser Lobato (23)
+      { id: 'l1', group: 'lobato', title: 'Máximas de la Manada', done: true, date: '15/09/2025' },
+      { id: 'l2', group: 'lobato', title: 'Buena Acción', done: true, date: '15/09/2025' },
+      { id: 'l3', group: 'lobato', title: 'Tótem de la Manada', done: true, date: '22/09/2025' },
+      { id: 'l4', group: 'lobato', title: 'Pañoleta, Escudo y Grupo', done: true, date: '22/09/2025' },
+      { id: 'l5', group: 'lobato', title: 'Biografía de Baden Powell', done: true, date: '29/09/2025' },
+      { id: 'l6', group: 'lobato', title: 'Historia inicio del Lobatismo', done: true, date: '29/09/2025' },
+      { id: 'l7', group: 'lobato', title: 'Mochila de Cacería', done: true, date: '04/10/2025' },
+      { id: 'l8', group: 'lobato', title: 'Biog. Hermano Francisco', done: true, date: '04/10/2025' },
+      { id: 'l9', group: 'lobato', title: 'Organización de la Manada', done: true, date: '11/10/2025' },
+      { id: 'l10', group: 'lobato', title: 'Formaciones en la Manada', done: true, date: '11/10/2025' },
+      { id: 'l11', group: 'lobato', title: 'Ceremonia de Promesa', done: true, date: '18/10/2025' },
+      { id: 'l12', group: 'lobato', title: 'Uniforme Completo', done: true, date: '18/10/2025' },
+      { id: 'l13', group: 'lobato', title: 'Ley de la Manada', done: true, date: '18/10/2025' },
+      { id: 'l14', group: 'lobato', title: 'Promesa', done: true, date: '18/10/2025' },
+      { id: 'l15', group: 'lobato', title: 'Lema de la Manada', done: true, date: '18/10/2025' },
+      { id: 'l16', group: 'lobato', title: 'Oración', done: true, date: '25/10/2025' },
+      { id: 'l17', group: 'lobato', title: 'Gran Aullido', done: true, date: '25/10/2025' },
+      { id: 'l18', group: 'lobato', title: 'Saludos y palabras mágicas', done: true, date: '25/10/2025' },
+      { id: 'l19', group: 'lobato', title: 'Insignias del Lobato', done: true, date: '01/11/2025' },
+      { id: 'l20', group: 'lobato', title: 'Bandera de la Manada', done: true, date: '01/11/2025' },
+      { id: 'l21', group: 'lobato', title: 'Personajes del Libro de la Selva', done: true, date: '08/11/2025' },
+      { id: 'l22', group: 'lobato', title: 'Historia de Mowgli', done: true, date: '08/11/2025' },
+      { id: 'l23', group: 'lobato', title: 'Consejo de la Roca', done: true, date: '08/11/2025' },
+
+      // Seeonee (6)
+      { id: 's1', group: 'seeonee', title: 'Preliminar', done: true, date: '15/11/2025' },
+      { id: 's2', group: 'seeonee', title: 'Civismo', done: true, date: '06/12/2025' },
+      { id: 's3', group: 'seeonee', title: 'Reloj', done: true, date: '17/01/2026' },
+      { id: 's4', group: 'seeonee', title: 'Pionerismo', done: true, date: '31/01/2026' },
+      { id: 's5', group: 'seeonee', title: 'Fortaleza Física', done: true, date: '14/02/2026' },
+      { id: 's6', group: 'seeonee', title: 'Aseo y Orden', done: true, date: '21/02/2026' },
+
+      // Flor Roja (7)
+      { id: 'f1', group: 'flor-roja', title: 'Preliminar', done: true, date: '21/02/2026' },
+      { id: 'f2', group: 'flor-roja', title: 'Civismo', done: true, date: '28/02/2026' },
+      { id: 'f3', group: 'flor-roja', title: 'Primeros Auxilios', done: false, date: '' },
+      { id: 'f4', group: 'flor-roja', title: 'Señalización', done: false, date: '' },
+      { id: 'f5', group: 'flor-roja', title: 'Pionerismo', done: true, date: '03/05/2026' },
+      { id: 'f6', group: 'flor-roja', title: 'Fortaleza Física', done: true, date: '14/05/2026' },
+      { id: 'f7', group: 'flor-roja', title: 'Trabajos manuales', done: false, date: '' },
+
+      // Lobo Explorador (6)
+      { id: 'e1', group: 'explorador', title: 'Preliminar', done: true, date: '02/06/2026' },
+      { id: 'e2', group: 'explorador', title: 'Conocimiento de la Naturaleza', done: true, date: '09/06/2026' },
+      { id: 'e3', group: 'explorador', title: 'Observación', done: false, date: '' },
+      { id: 'e4', group: 'explorador', title: 'Exploración', done: false, date: '' },
+      { id: 'e5', group: 'explorador', title: 'Deberes para con Dios', done: false, date: '' },
+      { id: 'e6', group: 'explorador', title: 'Servicio a la Comunidad', done: false, date: '' },
+
+      // Lobo Cazador (5)
+      { id: 'c1', group: 'cazador', title: 'Preliminar', done: true, date: '15/06/2026' },
+      { id: 'c2', group: 'cazador', title: 'Observación', done: false, date: '' },
+      { id: 'c3', group: 'cazador', title: 'Exploración', done: false, date: '' },
+      { id: 'c4', group: 'cazador', title: 'Naturaleza', done: false, date: '' },
+      { id: 'c5', group: 'cazador', title: 'Formación Espiritual', done: false, date: '' },
+
+      // Recorrido de Mowgli (7)
+      { id: 'm1', group: 'mowgli', title: 'Preliminar', done: true, date: '04/04/2026' },
+      { id: 'm2', group: 'mowgli', title: 'Deportes', done: true, date: '14/04/2026' },
+      { id: 'm3', group: 'mowgli', title: 'Ecología', done: true, date: '03/05/2026' },
+      { id: 'm4', group: 'mowgli', title: 'Expresión y Comunicación', done: false, date: '' },
+      { id: 'm5', group: 'mowgli', title: 'Humanidades', done: true, date: '21/05/2026' },
+      { id: 'm6', group: 'mowgli', title: 'Seguridad y Rescate', done: false, date: '' },
+      { id: 'm7', group: 'mowgli', title: 'Tecnologías y Ciencias', done: false, date: '' },
+
+      // Insignia Terminal (2)
+      { id: 't1', group: 'terminal', title: '24 Meses de Registro ante la asociación (3er Registro)', done: false, date: '' },
+      { id: 't2', group: 'terminal', title: 'Seguridad y Ecología de Segundo Nivel', done: false, date: '' }
+    ];
+
+    let cuadroState = loadCuadroState();
+    let currentFilter = 'all';
+    let collapsedGroups = { lobato: false };
+    let editingDateId = null;
+
+    function loadCuadroState() {
+      try {
+        const raw = localStorage.getItem('cuadro_adelanto_ansi_v1');
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          return { fields: parsed.fields || {}, items: parsed.items || INITIAL_ITEMS };
+        }
+      } catch (e) {}
+      return { fields: {}, items: INITIAL_ITEMS };
+    }
+
+    function saveCuadroState() {
+      try {
+        localStorage.setItem('cuadro_adelanto_ansi_v1', JSON.stringify(cuadroState));
+      } catch (e) {}
+    }
+
+    function saveField(key, val) {
+      cuadroState.fields[key] = val;
+      saveCuadroState();
+    }
+
+    function setFilter(f) {
+      currentFilter = f;
+      renderCuadro();
+    }
+
+    function toggleCollapse(groupId) {
+      collapsedGroups[groupId] = !collapsedGroups[groupId];
+      renderCuadro();
+    }
+
+    function toggleCuadroItem(id) {
+      const item = cuadroState.items.find(i => i.id === id);
+      if (!item) return;
+      item.done = !item.done;
+      if (item.done) {
+        const now = new Date();
+        const dd = String(now.getDate()).padStart(2, '0');
+        const mm = String(now.getMonth() + 1).padStart(2, '0');
+        item.date = `${dd}/${mm}/${now.getFullYear()}`;
+      } else {
+        item.date = '';
+      }
+      saveCuadroState();
+      renderCuadro();
+    }
+
+    function openDateModal(e, id) {
+      e.stopPropagation();
+      const item = cuadroState.items.find(i => i.id === id);
+      if (!item) return;
+      editingDateId = id;
+      document.getElementById('modal-date-title').textContent = item.title;
+      const input = document.getElementById('modal-date-input');
+      if (item.date && item.date.includes('/')) {
+        const [dd, mm, yyyy] = item.date.split('/');
+        input.value = `${yyyy}-${mm}-${dd}`;
+      } else {
+        const now = new Date();
+        input.value = now.toISOString().slice(0, 10);
+      }
+      document.getElementById('modal-date').showModal();
+    }
+
+    function closeDateModal() {
+      editingDateId = null;
+      document.getElementById('modal-date').close();
+    }
+
+    function confirmDateModal() {
+      if (!editingDateId) return;
+      const item = cuadroState.items.find(i => i.id === editingDateId);
+      const val = document.getElementById('modal-date-input').value;
+      if (item && val) {
+        const [yyyy, mm, dd] = val.split('-');
+        item.done = true;
+        item.date = `${dd}/${mm}/${yyyy}`;
+        saveCuadroState();
+        renderCuadro();
+      }
+      closeDateModal();
+    }
+
+    function renderGroup(groupId, containerId) {
+      const container = document.getElementById(containerId);
+      if (!container) return;
+
+      if (collapsedGroups[groupId]) {
+        container.hidden = true;
+        return;
+      }
+      container.hidden = false;
+      container.innerHTML = '';
+
+      let list = cuadroState.items.filter(i => i.group === groupId);
+      if (currentFilter === 'pending') list = list.filter(i => !i.done);
+      if (currentFilter === 'done') list = list.filter(i => i.done);
+
+      if (list.length === 0) {
+        const empty = document.createElement('p');
+        empty.className = 'font-label text-label-md text-light-on-surface-variant px-gutter-xs py-gutter-xs';
+        empty.textContent = currentFilter === 'pending' ? 'Sin pruebas pendientes en este bloque.' : 'Sin pruebas entregadas aún.';
+        container.appendChild(empty);
+        return;
+      }
+
+      list.forEach(item => {
+        const row = document.createElement('div');
+        row.className = `min-h-[48px] w-full rounded-md px-gutter-sm py-gutter-xs border flex items-center justify-between gap-gutter-sm ${
+          item.done
+            ? 'bg-success-container/50 border-success text-light-on-surface'
+            : 'bg-light-surface-container-low border-light-outline-variant text-light-on-surface hover:border-light-primary'
+        }`;
+
+        const toggleBtn = document.createElement('button');
+        toggleBtn.type = 'button';
+        toggleBtn.onclick = () => toggleCuadroItem(item.id);
+        toggleBtn.className = 'flex-1 min-w-0 text-left flex items-center gap-gutter-xs';
+        toggleBtn.innerHTML = `
+          <span class="material-symbols-outlined shrink-0 ${item.done ? 'text-success' : 'text-light-on-surface-variant'}" aria-hidden="true" ${item.done ? 'style="font-variation-settings: \'FILL\' 1;"' : ''}>
+            ${item.done ? 'check_box' : 'check_box_outline_blank'}
+          </span>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-pretty min-w-0">${item.title}</span>
+        `;
+
+        const dateBtn = document.createElement('button');
+        dateBtn.type = 'button';
+        dateBtn.onclick = (e) => openDateModal(e, item.id);
+        dateBtn.title = 'Editar fecha de entrega';
+        dateBtn.className = `px-gutter-xs py-gutter-xs rounded font-mono text-label-md tabular-nums shrink-0 hover:bg-light-surface-container-lowest ${
+          item.done ? 'text-on-success-container' : 'text-light-on-surface-variant'
+        }`;
+        dateBtn.textContent = item.done ? item.date : '—';
+
+        row.appendChild(toggleBtn);
+        row.appendChild(dateBtn);
+        container.appendChild(row);
+      });
+    }
+
+    function renderCuadro() {
+      ['nombre', 'grupo', 'ingreso', 'nacimiento', 'telefono'].forEach(k => {
+        const el = document.getElementById('f-' + k);
+        if (el && cuadroState.fields[k] !== undefined) el.value = cuadroState.fields[k];
+      });
+
+      ['all', 'pending', 'done'].forEach(f => {
+        const b = document.getElementById('flt-' + f);
+        if (!b) return;
+        const active = currentFilter === f;
+        b.className = `min-h-[40px] px-gutter-md rounded-full font-label text-label-md border transition-transform duration-state-change active:scale-95 ${
+          active
+            ? 'bg-light-primary text-light-on-primary border-light-primary'
+            : 'bg-light-surface-container text-light-on-surface border-light-outline-variant hover:bg-light-surface-container-high'
+        }`;
+      });
+
+      const colBtn = document.getElementById('btn-collapse-lobato');
+      if (colBtn) {
+        const isCol = !!collapsedGroups.lobato;
+        colBtn.innerHTML = `<span class="material-symbols-outlined" aria-hidden="true">${isCol ? 'expand_more' : 'expand_less'}</span><span data-design-text-token="label-md">${isCol ? 'Mostrar' : 'Ocultar'}</span>`;
+      }
+
+      renderGroup('lobato', 'list-lobato');
+      renderGroup('seeonee', 'list-seeonee');
+      renderGroup('flor-roja', 'list-flor-roja');
+      renderGroup('explorador', 'list-explorador');
+      renderGroup('cazador', 'list-cazador');
+      renderGroup('mowgli', 'list-mowgli');
+      renderGroup('terminal', 'list-terminal');
+
+      const countOf = (groups) => {
+        const sub = cuadroState.items.filter(i => groups.includes(i.group));
+        return `${sub.filter(i => i.done).length}/${sub.length}`;
+      };
+
+      document.getElementById('count-lobato').textContent = countOf(['lobato']);
+      document.getElementById('count-selva').textContent = countOf(['seeonee', 'flor-roja']);
+      document.getElementById('count-lobo').textContent = countOf(['explorador', 'cazador']);
+      document.getElementById('count-mowgli').textContent = countOf(['mowgli']);
+
+      const doneTotal = cuadroState.items.filter(i => i.done).length;
+      document.getElementById('cuadro-total-badge').textContent = `${doneTotal} / ${cuadroState.items.length} pruebas`;
+    }
+
+    renderCuadro();
+  </script>
+
+
+</body></html>

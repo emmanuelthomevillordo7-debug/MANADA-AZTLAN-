@@ -1,0 +1,6 @@
+{
+  "name": "Recorrido del Lobato · Cuadro de Adelanto PUKEENA",
+  "description": "Quiz interactivo de la Selva del Seeonee y Cuadro de Adelanto sincronizado para la Manada de Lobatos (PUKEENA · ANSI).",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

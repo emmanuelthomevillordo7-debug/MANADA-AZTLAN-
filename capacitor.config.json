@@ -1,0 +1,13 @@
+{
+  "appId": "com.ansi.recorridolobato",
+  "appName": "Recorrido del Lobato",
+  "webDir": "dist",
+  "bundledWebRuntime": false,
+  "android": {
+    "backgroundColor": "#1b4332",
+    "allowMixedContent": false
+  },
+  "server": {
+    "androidScheme": "https"
+  }
+}
